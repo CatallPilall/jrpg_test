@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c5nrj8vxw5djv"]
+
+[ext_resource type="Script" uid="uid://cdn1d2cd7tm0r" path="res://scripts/actor_actions/remove_actor_from_scene.gd" id="1_tv54l"]
+
+[node name="remove_actor_from_scene" type="Node2D" unique_id=1609379158]
+script = ExtResource("1_tv54l")

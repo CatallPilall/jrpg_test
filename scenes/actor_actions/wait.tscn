@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cib6h82quh6rv"]
+
+[ext_resource type="Script" uid="uid://bsgebb0gaqcan" path="res://scripts/actor_actions/wait.gd" id="1_jcj56"]
+
+[node name="wait" type="Node2D" unique_id=452130547]
+script = ExtResource("1_jcj56")
+
+[node name="Timer" type="Timer" parent="." unique_id=1170458498]
+process_callback = 0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

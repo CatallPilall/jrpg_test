@@ -29,6 +29,7 @@ MusicPlayer="*uid://du1ugbtr28w6u"
 SfxPlayer="*uid://die0pd2xffb7n"
 TimerGlobal="*uid://ceo0pnpx8wduo"
 TeamRoster="*uid://bs6npauojgu5k"
+ActorProcessor="*uid://b1h5d0yh0kya6"
 
 [debug]
 
@@ -38,6 +39,8 @@ gdscript/warnings/unused_variable=0
 gdscript/warnings/unused_local_constant=0
 gdscript/warnings/unused_private_class_variable=0
 gdscript/warnings/unused_parameter=0
+shapes/navigation/3d/geometry_edge_color=Color(0.36832672, 0.25124255, 0.7211555, 1)
+shapes/navigation/3d/geometry_face_color=Color(0.69627726, 0.0022906386, 0.90544224, 0.4)
 
 [display]
 
@@ -482,6 +485,7 @@ interact={
 
 2d_physics/layer_1="world_collision"
 2d_physics/layer_2="player_collision"
+2d_physics/layer_3="actor_collision"
 
 [physics]
 
@@ -491,3 +495,4 @@ interact={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+2d/snap/snap_2d_vertices_to_pixel=true

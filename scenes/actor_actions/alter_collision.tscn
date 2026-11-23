@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b04sq04deejnu"]
+
+[ext_resource type="Script" uid="uid://byapkedp042l0" path="res://scripts/actor_actions/alter_collision.gd" id="1_u8ywu"]
+
+[node name="alter_collision" type="Node2D" unique_id=1772131653]
+script = ExtResource("1_u8ywu")

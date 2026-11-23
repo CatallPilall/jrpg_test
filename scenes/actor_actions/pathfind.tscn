@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bkb0em60ds0wb"]
+
+[ext_resource type="Script" uid="uid://cl5b4fbt5mwwm" path="res://scripts/actor_actions/pathfind.gd" id="1_tqqjh"]
+
+[node name="pathfind" type="Marker2D" unique_id=1949741398]
+script = ExtResource("1_tqqjh")

@@ -37,6 +37,11 @@ signal display_unit_info(selected_unit : unit, signal_key : int)
 # COMBAT
 # -------------------------------------------------------------------------------
 
+@warning_ignore("unused_signal")
+signal actor_reached_destination(actor_reached : actor)
+
+@warning_ignore("unused_signal")
+signal actor_is_safe_for_deletion(actor_to_delete : actor)
 
 # Signals for combat_manager ----------------------------------------------------
 @warning_ignore("unused_signal")
