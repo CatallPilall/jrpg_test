@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4rolm67rrqrr"]
+
+[ext_resource type="Script" uid="uid://cx46xj28iyddw" path="res://scripts/actor.gd" id="1_umriw"]
+
+[node name="actor" type="AnimatableBody2D" unique_id=1869744315]
+script = ExtResource("1_umriw")

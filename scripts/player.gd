@@ -5,15 +5,24 @@ class_name player
 @export var animated_sprite : AnimatedSprite2D
 
 enum enum_player_direction {NONE,DOWN,UP,LEFT,RIGHT}
-var player_direction : enum_player_direction
+@export var player_direction : enum_player_direction
 
 @export var ray_cast : RayCast2D
 
 @export var speed : int = 50
 
 func _ready() -> void:
-	player_direction = enum_player_direction.NONE
-	animated_sprite.play("idle_down")
+	#player_direction = enum_player_direction.NONE
+	#animated_sprite.play("idle_down")
+	match player_direction:
+		1:
+			ray_cast.rotation_degrees = 0
+		2:
+			ray_cast.rotation_degrees = 180
+		3:
+			ray_cast.rotation_degrees = 90
+		4:
+			ray_cast.rotation_degrees = 270
 
 func _physics_process(delta: float) -> void:
 	var input_dir : Vector2 = Input.get_vector("move_left","move_right","move_up","move_down")

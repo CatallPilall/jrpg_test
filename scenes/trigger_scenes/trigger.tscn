@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://br8bbt5d15fyb"]
+
+[ext_resource type="Script" uid="uid://bitwythoqhdd4" path="res://scripts/trigger.gd" id="1_bmk0u"]
+
+[node name="trigger" type="Area2D" unique_id=2058355221]
+script = ExtResource("1_bmk0u")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

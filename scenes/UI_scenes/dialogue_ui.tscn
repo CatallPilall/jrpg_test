@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bn2by1iraku2h"]
+
+[node name="dialogue_ui" type="Control" unique_id=1799147766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=858748035]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 455.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=883228584]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1235649518]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=1193938635]
+layout_mode = 2
+
+[node name="player_portrait" type="TextureRect" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1035170141]
+layout_mode = 2
+
+[node name="leave_button" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1447207992]
+layout_mode = 2
+text = "Leave"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=977166676]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/MarginContainer2" unique_id=19385894]
+layout_mode = 2
+
+[node name="dialogue_box" type="RichTextLabel" parent="MarginContainer/HBoxContainer/MarginContainer2" unique_id=1854428845]
+layout_mode = 2
+text = "Text goes here"
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=2001091791]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer3" unique_id=1819028600]
+layout_mode = 2
+
+[node name="partner_portrait" type="TextureRect" parent="MarginContainer/HBoxContainer/MarginContainer3/VBoxContainer" unique_id=1751912811]
+layout_mode = 2
+
+[node name="trade_button" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer3/VBoxContainer" unique_id=1123342839]
+layout_mode = 2
+text = "Trade"

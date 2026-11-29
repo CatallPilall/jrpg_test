@@ -1,11 +1,7 @@
 [gd_scene format=4 uid="uid://bwg7w8iminy7l"]
 
 [ext_resource type="Texture2D" uid="uid://cb2g1h35o3fy6" path="res://assets/tilesets/monochrome_tileset.png" id="1_kdovd"]
-[ext_resource type="PackedScene" uid="uid://du2c21py2q3a1" path="res://scenes/actor_scenes/chest.tscn" id="2_mjaax"]
 [ext_resource type="PackedScene" uid="uid://1rjlrhcwii27" path="res://scenes/player_scenes/player.tscn" id="3_eoyvg"]
-[ext_resource type="PackedScene" uid="uid://bf4ohg0ic36ch" path="res://scenes/actor_scenes/npc_01.tscn" id="4_rjyw8"]
-[ext_resource type="PackedScene" uid="uid://cbx1f2f18cnq2" path="res://scenes/actor_scenes/npc_03.tscn" id="5_4euni"]
-[ext_resource type="PackedScene" uid="uid://bp7b17m0u2uo2" path="res://scenes/actor_scenes/npc_02.tscn" id="5_jqc24"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_rjyw8"]
 vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
@@ -82,48 +78,9 @@ tile_set = SubResource("TileSet_g4v7s")
 position = Vector2(192, 96)
 zoom = Vector2(3, 3)
 
-[node name="chest" parent="." unique_id=1785983780 instance=ExtResource("2_mjaax")]
-position = Vector2(168, 72)
-
 [node name="player" parent="." unique_id=664287003 instance=ExtResource("3_eoyvg")]
-position = Vector2(208, 80)
-
-[node name="npc_01" parent="." unique_id=142417196 node_paths=PackedStringArray("idle_actor_routine") instance=ExtResource("4_rjyw8")]
 position = Vector2(192, 160)
-idle_actor_routine = NodePath("routine")
-
-[node name="wait" parent="npc_01/routine" parent_id_path=PackedInt32Array(142417196, 1374399087) index="0" unique_id=452130547]
-duration = 2.0
-
-[node name="pathfind" parent="npc_01/routine" parent_id_path=PackedInt32Array(142417196, 1374399087) index="1" unique_id=1949741398]
-position = Vector2(192, 96)
-
-[node name="pathfind2" parent="npc_01/routine" parent_id_path=PackedInt32Array(142417196, 1374399087) index="2" unique_id=1488908686]
-position = Vector2(192, 168)
+player_direction = 2
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1648674340]
 navigation_polygon = SubResource("NavigationPolygon_jqc24")
-
-[node name="npc_03" parent="." unique_id=2075891642 instance=ExtResource("5_4euni")]
-position = Vector2(104, 152)
-look_direction = 4
-
-[node name="NavigationAgent2D" parent="npc_03" index="2" unique_id=2076384526]
-debug_enabled = true
-
-[node name="pathfind" parent="npc_03/routine" parent_id_path=PackedInt32Array(2075891642, 1374399087) index="0" unique_id=1949741398]
-position = Vector2(192, 152)
-
-[node name="npc_02" parent="." unique_id=934814371 node_paths=PackedStringArray("idle_actor_routine") instance=ExtResource("5_jqc24")]
-position = Vector2(112, 96)
-idle_actor_routine = NodePath("routine")
-
-[node name="pathfind" parent="npc_02/routine" parent_id_path=PackedInt32Array(934814371, 1374399087) index="0" unique_id=1949741398]
-position = Vector2(264, 112)
-
-[node name="pathfind2" parent="npc_02/routine" parent_id_path=PackedInt32Array(934814371, 1374399087) index="2" unique_id=616020038]
-position = Vector2(112, 112)
-
-[editable path="npc_01"]
-[editable path="npc_03"]
-[editable path="npc_02"]
