@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://m0lubjtj5ruw"]
+
+[node name="speech_bubble" type="Node2D" unique_id=1934847928]
+
+[node name="Panel" type="Panel" parent="." unique_id=1218916959]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=692635499]
+offset_right = 40.0
+offset_bottom = 40.0

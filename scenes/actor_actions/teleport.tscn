@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bshmcu1budnjn"]
+
+[ext_resource type="Script" uid="uid://cu7xcv7kia2nw" path="res://scripts/actor_actions/teleport.gd" id="1_ojyhh"]
+
+[node name="teleport" type="Marker2D" unique_id=764727148]
+script = ExtResource("1_ojyhh")

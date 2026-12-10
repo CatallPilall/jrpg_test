@@ -1,6 +1,7 @@
 extends act
 
 @onready var timer: Timer = $Timer
+@export var acting_actor : actor
 @export var duration : float
 @export var wait_look_direction : actor.enum_look_direction
 
@@ -16,4 +17,14 @@ func start_timer():
 
 
 func _on_timer_timeout() -> void:
-	parent_routine.advance_routine()
+	parent_routine.advance_routine.emit()
+
+func unit_test():
+	if !acting_actor:
+		ConsoleLog.ERROR("wait has no actor attached")
+	
+	if duration < 0.1:
+		ConsoleLog.WARNING("wait duration below 0.1")
+	
+	if wait_look_direction == actor.enum_look_direction.NONE:
+		ConsoleLog.WARNING("wait has no look direction set")

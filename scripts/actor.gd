@@ -4,8 +4,6 @@ class_name actor
 
 @export var animated_sprite : AnimatedSprite2D
 
-@export var static_ideling : bool
-
 @export var one_time_actor : bool
 var interactable : bool = true
 
@@ -19,17 +17,15 @@ enum enum_look_direction {NONE,DOWN,UP,LEFT,RIGHT}
 @export var move_speed : float = 50.0
 
 func _ready() -> void:
-	if nav_agent:
-		nav_agent.velocity_computed.connect(_on_velocity_computed)
-		ActorProcessor.add_new_agent(self)
-	
-	if static_ideling:
-		if nav_agent:
-			nav_agent.set_avoidance_mask_value(1,false)
-		animate_idling()
-	
+	sync_to_physics = false
 	if idle_actor_routine:
-		idle_actor_routine.advance_routine()
+		idle_actor_routine.advance_routine.emit()
+
+func connect_velocity_computed(conect : bool):
+	if conect:
+		nav_agent.velocity_computed.connect(_on_velocity_computed)
+	else:
+		nav_agent.velocity_computed.disconnect(_on_velocity_computed)
 
 func interaction():
 	if interactable:
@@ -39,7 +35,7 @@ func interaction():
 			interactable = false
 		
 		if interaction_routine:
-			interaction_routine.advance_routine()
+			interaction_routine.advance_routine.emit()
 
 func _on_velocity_computed(safe_velocity : Vector2):
 	set_npc_direction_and_animate(safe_velocity)

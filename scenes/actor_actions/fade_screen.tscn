@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cy4ghwc8kodnq"]
+
+[ext_resource type="Script" uid="uid://c3opigangdun3" path="res://scripts/actor_actions/fade_screen.gd" id="1_qh8rr"]
+
+[node name="fade_screen" type="Node2D" unique_id=512127163]
+script = ExtResource("1_qh8rr")

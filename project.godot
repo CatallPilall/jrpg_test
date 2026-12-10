@@ -29,7 +29,6 @@ MusicPlayer="*uid://du1ugbtr28w6u"
 SfxPlayer="*uid://die0pd2xffb7n"
 TimerGlobal="*uid://ceo0pnpx8wduo"
 TeamRoster="*uid://bs6npauojgu5k"
-ActorProcessor="*uid://b1h5d0yh0kya6"
 
 [debug]
 

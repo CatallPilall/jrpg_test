@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ciy00opylkiqj"]
+
+[ext_resource type="Script" uid="uid://y5bkc3yg5ti8" path="res://scripts/actor_actions/enable_player_process.gd" id="1_asdpg"]
+
+[node name="enable_player_process" type="Node2D" unique_id=1310533462]
+script = ExtResource("1_asdpg")
