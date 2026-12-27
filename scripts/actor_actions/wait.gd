@@ -5,6 +5,8 @@ extends act
 @export var duration : float
 @export var wait_look_direction : actor.enum_look_direction
 
+var remaining_duration : float
+
 func perform_act():
 	start_timer()
 
@@ -17,7 +19,7 @@ func start_timer():
 
 
 func _on_timer_timeout() -> void:
-	parent_routine.advance_routine.emit()
+	EventBus.advance_routine.emit(parent_routine)
 
 func unit_test():
 	if !acting_actor:
@@ -28,3 +30,10 @@ func unit_test():
 	
 	if wait_look_direction == actor.enum_look_direction.NONE:
 		ConsoleLog.WARNING("wait has no look direction set")
+
+func pause_act(pause : bool):
+	if pause:
+		timer.stop()
+		remaining_duration = timer.time_left
+	else:
+		timer.start(remaining_duration)

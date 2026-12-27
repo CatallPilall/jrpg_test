@@ -12,3 +12,5 @@ func _ready() -> void:
 @abstract func perform_act()
 
 @abstract func unit_test()
+
+@abstract func pause_act(pause : bool)

@@ -14,7 +14,10 @@ func disable_collision():
 	ConsoleLog.DEBUG("collision set to: " + str(disabled_collision))
 	nav_agent.set_avoidance_mask_value(1,nav_agent_avoidance)
 	nav_agent.set_avoidance_layer_value(1,nav_agent_avoidance)
-	parent_routine.advance_routine.emit()
+	EventBus.advance_routine.emit(parent_routine)
 
 func unit_test():
 	ConsoleLog.WARNING("alter collision is untested legacy code")
+
+func pause_act(pause : bool):
+	pass

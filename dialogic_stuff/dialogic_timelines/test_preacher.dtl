@@ -1,0 +1,8 @@
+test_preacher: How can I be of service?
+- Can you pray for me?
+	test_preacher: Ofcourse. Lord, guide this adventurers hand.
+	test_preacher: May his blade strike true and his resolve be unshaken by the screams of his enemies.
+	test_preacher: For he fights not for himself, but the life of a good man.
+	test_preacher: Amen.
+	- Amen
+- Leave

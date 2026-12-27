@@ -8,6 +8,8 @@ var relics : Array[item]
 var consumables : Array[item]
 var valuables : Array[item]
 
+var coins : int = 0
+
 var logbook : Array[quest]
 
 func _ready() -> void:

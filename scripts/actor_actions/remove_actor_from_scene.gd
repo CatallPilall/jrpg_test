@@ -14,3 +14,6 @@ func _actor_is_safe_for_deletion(actor_to_delete : actor):
 
 func unit_test():
 	ConsoleLog.WARNING("remove actor from scene is untested legacy code")
+
+func pause_act(pause : bool):
+	pass

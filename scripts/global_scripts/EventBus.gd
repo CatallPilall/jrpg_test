@@ -43,6 +43,13 @@ signal actor_reached_destination(actor_reached : actor)
 @warning_ignore("unused_signal")
 signal actor_is_safe_for_deletion(actor_to_delete : actor)
 
+# Signals for routines ----------------------------------------------------------
+@warning_ignore("unused_signal")
+signal advance_routine(routine_to_advance : routine)
+@warning_ignore("unused_signal")
+signal pause_routine(routine_to_pause: routine, pause : bool)
+#--------------------------------------------------------------------------------
+
 # Signals for combat_manager ----------------------------------------------------
 @warning_ignore("unused_signal")
 signal combat_started(signal_key : int)

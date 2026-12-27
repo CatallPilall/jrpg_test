@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://du3mcjw7xci8d"]
+
+[ext_resource type="Script" uid="uid://dwvm507o7gi0x" path="res://scripts/actor_actions/enter_dialogue.gd" id="1_4hn6j"]
+
+[node name="enter_dialogue" type="Node2D" unique_id=1473147615]
+script = ExtResource("1_4hn6j")

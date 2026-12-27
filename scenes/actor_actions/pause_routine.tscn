@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2qp51mepte35"]
+
+[ext_resource type="Script" uid="uid://dnim6nnny5cu4" path="res://scripts/actor_actions/pause_routine.gd" id="1_crult"]
+
+[node name="pause_routine" type="Node2D" unique_id=949358998]
+script = ExtResource("1_crult")

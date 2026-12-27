@@ -6,8 +6,6 @@ extends act
 
 @export var fade_rectangle : ColorRect
 
-
-
 func perform_act():
 	var tween : Tween = get_tree().create_tween()
 	tween.finished.connect(_tween_finished)
@@ -21,8 +19,11 @@ func fade_screen(tween : Tween):
 		tween.tween_property(fade_rectangle,"color",Color.BLACK, fade_duration)
 
 func _tween_finished():
-	parent_routine.advance_routine.emit()
+	EventBus.advance_routine.emit(parent_routine)
 
 func unit_test():
 	if !fade_rectangle:
 		ConsoleLog.ERROR("no fade rectangle provided")
+
+func pause_act(pause : bool):
+	pass

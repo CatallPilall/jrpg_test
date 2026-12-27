@@ -1,0 +1,6 @@
+test_shady_dealer: Im no shady dealer!
+- Ok...
+	test_shady_dealer: Here, 5 coins to prove you I'm not.
+	set {TeamRoster.coins} += 5.0
+	- Thanks, I guess...
+- Leave

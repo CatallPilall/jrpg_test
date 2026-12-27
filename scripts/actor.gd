@@ -7,6 +7,7 @@ class_name actor
 @export var one_time_actor : bool
 var interactable : bool = true
 
+@export var idle_actor : bool
 enum enum_look_direction {NONE,DOWN,UP,LEFT,RIGHT}
 @export var look_direction : enum_look_direction
 
@@ -19,7 +20,10 @@ enum enum_look_direction {NONE,DOWN,UP,LEFT,RIGHT}
 func _ready() -> void:
 	sync_to_physics = false
 	if idle_actor_routine:
-		idle_actor_routine.advance_routine.emit()
+		EventBus.advance_routine.emit(idle_actor_routine)
+	
+	if idle_actor:
+		animate_idling()
 
 func connect_velocity_computed(conect : bool):
 	if conect:
@@ -35,7 +39,7 @@ func interaction():
 			interactable = false
 		
 		if interaction_routine:
-			interaction_routine.advance_routine.emit()
+			EventBus.advance_routine.emit(interaction_routine)
 
 func _on_velocity_computed(safe_velocity : Vector2):
 	set_npc_direction_and_animate(safe_velocity)

@@ -8,7 +8,7 @@ extends act
 func perform_act():
 	teleport_target()
 	teleport_camera()
-	parent_routine.advance_routine.emit()
+	EventBus.advance_routine.emit(parent_routine)
 
 func teleport_target():
 	if affected_player:
@@ -24,3 +24,6 @@ func teleport_camera():
 func unit_test():
 	if !affected_player and !acting_actor:
 		ConsoleLog.WARNING("teleport has no one to teleport")
+
+func pause_act(pause : bool):
+	pass

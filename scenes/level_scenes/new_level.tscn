@@ -13,7 +13,15 @@
 [ext_resource type="Texture2D" uid="uid://befxm8qora7v6" path="res://assets/animations/prototype_npc.png" id="9_shfdj"]
 [ext_resource type="Script" uid="uid://dng23dk1acl31" path="res://scripts/actor_actions/routine.gd" id="10_ek3sl"]
 [ext_resource type="PackedScene" uid="uid://cib6h82quh6rv" path="res://scenes/actor_actions/wait.tscn" id="11_mh83k"]
+[ext_resource type="PackedScene" uid="uid://2qp51mepte35" path="res://scenes/actor_actions/pause_routine.tscn" id="12_7mq6u"]
 [ext_resource type="PackedScene" uid="uid://bkb0em60ds0wb" path="res://scenes/actor_actions/pathfind.tscn" id="12_dlofb"]
+[ext_resource type="PackedScene" uid="uid://du3mcjw7xci8d" path="res://scenes/actor_actions/enter_dialogue.tscn" id="12_mh83k"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_dlofb"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_rjyw8"]
 vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
@@ -102,8 +110,11 @@ texture_region_size = Vector2i(8, 8)
 6:6/0 = 0
 7:6/0 = 0
 0:7/0 = 0
+0:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dlofb")
 1:7/0 = 0
+1:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dlofb")
 2:7/0 = 0
+2:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dlofb")
 5:7/0 = 0
 6:7/0 = 0
 
@@ -341,10 +352,249 @@ animations = [{
 radius = 6.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_yf5fn"]
-vertices = PackedVector2Array(320, 280, 0, 280, 0, 16, 320, 16)
+vertices = PackedVector2Array(536, 328, -72, 328, -72, -32, 536, -32)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-8, 8, 328, 8, 328, 288, -8, 288)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-80, -40, 544, -40, 544, 336, -80, 336)])
 agent_radius = 8.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic0pq"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oraif"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mb8up"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic0pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oraif")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hllbf"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlofb"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb8up"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6y5c"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hfhy"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3siol"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyooh"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_622cu"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0c8ge"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh6qe"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ppha"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rtxx"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocb0k"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a508"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1lkt"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu2bo"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn7g3"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(80, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t23yx"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k8u5"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tj6r8"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0iqe"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_put40"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik411"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukflq"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grv4g"]
+atlas = ExtResource("9_shfdj")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_01alc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlofb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb8up")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6y5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hfhy")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3siol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyooh")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_622cu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0c8ge")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh6qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ppha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rtxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocb0k")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1a508")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1lkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cu2bo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yn7g3")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t23yx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k8u5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tj6r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0iqe")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_put40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ik411")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukflq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grv4g")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dlofb"]
+radius = 6.0
 
 [node name="new_level" type="Node2D" unique_id=1329644509 node_paths=PackedStringArray("starting_poi")]
 script = ExtResource("1_shfdj")
@@ -461,62 +711,89 @@ affected_player = NodePath("../../../player")
 enable = true
 parent_routine = NodePath("..")
 
-[node name="actor" parent="." unique_id=1869744315 node_paths=PackedStringArray("animated_sprite", "idle_actor_routine", "nav_agent") instance=ExtResource("8_iy0cp")]
+[node name="actor_preacher" parent="." unique_id=1869744315 node_paths=PackedStringArray("animated_sprite", "idle_actor_routine", "interaction_routine", "nav_agent") instance=ExtResource("8_iy0cp")]
 position = Vector2(120, 104)
 collision_layer = 4
 collision_mask = 6
 animated_sprite = NodePath("AnimatedSprite2D")
-idle_actor_routine = NodePath("routine")
+idle_actor_routine = NodePath("idle_routine")
+interaction_routine = NodePath("interact_routine")
 nav_agent = NodePath("NavigationAgent2D")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="actor" unique_id=398370327]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="actor_preacher" unique_id=398370327]
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"idle_up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="actor" unique_id=1390371459]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="actor_preacher" unique_id=1390371459]
 shape = SubResource("CircleShape2D_g4v7s")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="actor" unique_id=1598259129]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="actor_preacher" unique_id=1598259129]
 path_desired_distance = 32.0
 avoidance_enabled = true
 radius = 6.0
 
-[node name="routine" type="Node" parent="actor" unique_id=753355303 node_paths=PackedStringArray("acts")]
+[node name="interact_routine" parent="actor_preacher" unique_id=1212766218 node_paths=PackedStringArray("acts") instance=ExtResource("4_4euni")]
+resetting = true
+acts = [NodePath("enable_player_process"), NodePath("pause_routine"), NodePath("enter_dialogue"), NodePath("pause_routine2"), NodePath("enable_player_process2")]
+
+[node name="enable_player_process" parent="actor_preacher/interact_routine" unique_id=448460227 node_paths=PackedStringArray("affected_player", "parent_routine") instance=ExtResource("5_6l0ne")]
+affected_player = NodePath("../../../player")
+parent_routine = NodePath("..")
+
+[node name="pause_routine" parent="actor_preacher/interact_routine" unique_id=949358998 node_paths=PackedStringArray("routine_to_pause", "parent_routine") instance=ExtResource("12_7mq6u")]
+routine_to_pause = NodePath("../../idle_routine")
+pause_routine = true
+parent_routine = NodePath("..")
+
+[node name="enter_dialogue" parent="actor_preacher/interact_routine" unique_id=1473147615 node_paths=PackedStringArray("parent_routine") instance=ExtResource("12_mh83k")]
+dialogic_timeline = "test_preacher"
+parent_routine = NodePath("..")
+
+[node name="pause_routine2" parent="actor_preacher/interact_routine" unique_id=1734038524 node_paths=PackedStringArray("routine_to_pause", "parent_routine") instance=ExtResource("12_7mq6u")]
+routine_to_pause = NodePath("../../idle_routine")
+parent_routine = NodePath("..")
+
+[node name="enable_player_process2" parent="actor_preacher/interact_routine" unique_id=1099521972 node_paths=PackedStringArray("affected_player", "parent_routine") instance=ExtResource("5_6l0ne")]
+affected_player = NodePath("../../../player")
+enable = true
+parent_routine = NodePath("..")
+
+[node name="idle_routine" type="Node" parent="actor_preacher" unique_id=753355303 node_paths=PackedStringArray("acts")]
 script = ExtResource("10_ek3sl")
 acts = [NodePath("wait"), NodePath("pathfind"), NodePath("wait2"), NodePath("teleport"), NodePath("pathfind2"), NodePath("wait3")]
 metadata/_custom_type_script = "uid://dng23dk1acl31"
 
-[node name="wait" parent="actor/routine" unique_id=452130547 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+[node name="wait" parent="actor_preacher/idle_routine" unique_id=452130547 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
 acting_actor = NodePath("../..")
 duration = 2.0
 wait_look_direction = 1
 parent_routine = NodePath("..")
 
-[node name="pathfind" parent="actor/routine" unique_id=1949741398 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
+[node name="pathfind" parent="actor_preacher/idle_routine" unique_id=1949741398 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
 position = Vector2(192, 160)
 parent_level = NodePath("../../..")
 acting_actor = NodePath("../..")
 parent_routine = NodePath("..")
 
-[node name="wait2" parent="actor/routine" unique_id=1026856482 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+[node name="wait2" parent="actor_preacher/idle_routine" unique_id=1026856482 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
 position = Vector2(560.728, 298.49)
 acting_actor = NodePath("../..")
 duration = 0.5
 wait_look_direction = 1
 parent_routine = NodePath("..")
 
-[node name="teleport" parent="actor/routine" unique_id=1403660448 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("5_2ik73")]
+[node name="teleport" parent="actor_preacher/idle_routine" unique_id=1403660448 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("5_2ik73")]
 position = Vector2(736, 448)
 acting_actor = NodePath("../..")
 parent_routine = NodePath("..")
 
-[node name="pathfind2" parent="actor/routine" unique_id=1267378371 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
+[node name="pathfind2" parent="actor_preacher/idle_routine" unique_id=1267378371 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
 position = Vector2(736, 512)
 parent_level = NodePath("../../..")
 acting_actor = NodePath("../..")
 parent_routine = NodePath("..")
 
-[node name="wait3" parent="actor/routine" unique_id=1289780036 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+[node name="wait3" parent="actor_preacher/idle_routine" unique_id=1289780036 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
 acting_actor = NodePath("../..")
 duration = 1.0
 wait_look_direction = 1
@@ -525,6 +802,137 @@ parent_routine = NodePath("..")
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=561465560]
 position = Vector2(568, 288)
 navigation_polygon = SubResource("NavigationPolygon_yf5fn")
+
+[node name="actor_homeless_man" parent="." unique_id=931687656 node_paths=PackedStringArray("animated_sprite", "interaction_routine") instance=ExtResource("8_iy0cp")]
+position = Vector2(664, 456)
+collision_layer = 4
+collision_mask = 2
+animated_sprite = NodePath("AnimatedSprite2D")
+idle_actor = true
+look_direction = 1
+interaction_routine = NodePath("interact_routine")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="actor_homeless_man" unique_id=1484799492]
+sprite_frames = SubResource("SpriteFrames_mb8up")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="actor_homeless_man" unique_id=831605593]
+shape = SubResource("CircleShape2D_hllbf")
+
+[node name="interact_routine" parent="actor_homeless_man" unique_id=272039469 node_paths=PackedStringArray("acts") instance=ExtResource("4_4euni")]
+resetting = true
+acts = [NodePath("enable_player_process"), NodePath("enter_dialogue"), NodePath("enable_player_process2")]
+
+[node name="enable_player_process" parent="actor_homeless_man/interact_routine" unique_id=1812591612 node_paths=PackedStringArray("affected_player", "parent_routine") instance=ExtResource("5_6l0ne")]
+affected_player = NodePath("../../../player")
+parent_routine = NodePath("..")
+
+[node name="enter_dialogue" parent="actor_homeless_man/interact_routine" unique_id=95783407 node_paths=PackedStringArray("parent_routine") instance=ExtResource("12_mh83k")]
+dialogic_timeline = "test_homeless_man"
+parent_routine = NodePath("..")
+
+[node name="enable_player_process2" parent="actor_homeless_man/interact_routine" unique_id=749941516 node_paths=PackedStringArray("affected_player", "parent_routine") instance=ExtResource("5_6l0ne")]
+affected_player = NodePath("../../../player")
+enable = true
+parent_routine = NodePath("..")
+
+[node name="actor_shady_dealer" parent="." unique_id=1351005361 node_paths=PackedStringArray("animated_sprite", "idle_actor_routine", "interaction_routine", "nav_agent") instance=ExtResource("8_iy0cp")]
+position = Vector2(600, 328)
+collision_layer = 4
+collision_mask = 2
+animated_sprite = NodePath("AnimatedSprite2D")
+idle_actor_routine = NodePath("idle_routine")
+interaction_routine = NodePath("interact_routine")
+nav_agent = NodePath("NavigationAgent2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="actor_shady_dealer" unique_id=448606282]
+sprite_frames = SubResource("SpriteFrames_01alc")
+animation = &"walk_up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="actor_shady_dealer" unique_id=498977331]
+shape = SubResource("CircleShape2D_dlofb")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="actor_shady_dealer" unique_id=1135042811]
+avoidance_enabled = true
+radius = 6.0
+
+[node name="interact_routine" parent="actor_shady_dealer" unique_id=1322754524 node_paths=PackedStringArray("acts") instance=ExtResource("4_4euni")]
+resetting = true
+acts = [NodePath("pause_routine"), NodePath("enable_player_process"), NodePath("enter_dialogue"), NodePath("enable_player_process2"), NodePath("pause_routine2")]
+
+[node name="pause_routine" parent="actor_shady_dealer/interact_routine" unique_id=1113906258 node_paths=PackedStringArray("routine_to_pause", "parent_routine") instance=ExtResource("12_7mq6u")]
+routine_to_pause = NodePath("../../idle_routine")
+pause_routine = true
+parent_routine = NodePath("..")
+
+[node name="enable_player_process" parent="actor_shady_dealer/interact_routine" unique_id=366419428 node_paths=PackedStringArray("affected_player", "parent_routine") instance=ExtResource("5_6l0ne")]
+affected_player = NodePath("../../../player")
+parent_routine = NodePath("..")
+
+[node name="enter_dialogue" parent="actor_shady_dealer/interact_routine" unique_id=593942746 node_paths=PackedStringArray("parent_routine") instance=ExtResource("12_mh83k")]
+dialogic_timeline = "test_shady_dealer"
+parent_routine = NodePath("..")
+
+[node name="enable_player_process2" parent="actor_shady_dealer/interact_routine" unique_id=908231351 node_paths=PackedStringArray("affected_player", "parent_routine") instance=ExtResource("5_6l0ne")]
+affected_player = NodePath("../../../player")
+enable = true
+parent_routine = NodePath("..")
+
+[node name="pause_routine2" parent="actor_shady_dealer/interact_routine" unique_id=130790872 node_paths=PackedStringArray("routine_to_pause", "parent_routine") instance=ExtResource("12_7mq6u")]
+routine_to_pause = NodePath("../../idle_routine")
+parent_routine = NodePath("..")
+
+[node name="idle_routine" parent="actor_shady_dealer" unique_id=603750185 node_paths=PackedStringArray("acts") instance=ExtResource("4_4euni")]
+loop = true
+acts = [NodePath("pathfind"), NodePath("wait"), NodePath("pathfind2"), NodePath("wait2"), NodePath("pathfind3"), NodePath("wait3"), NodePath("pathfind4"), NodePath("wait4")]
+
+[node name="pathfind" parent="actor_shady_dealer/idle_routine" unique_id=545773283 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
+position = Vector2(704, 328)
+parent_level = NodePath("../../..")
+acting_actor = NodePath("../..")
+parent_routine = NodePath("..")
+
+[node name="wait" parent="actor_shady_dealer/idle_routine" unique_id=1927172415 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+acting_actor = NodePath("../..")
+duration = 2.0
+wait_look_direction = 4
+parent_routine = NodePath("..")
+
+[node name="pathfind2" parent="actor_shady_dealer/idle_routine" unique_id=150273094 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
+position = Vector2(704, 392)
+parent_level = NodePath("../../..")
+acting_actor = NodePath("../..")
+parent_routine = NodePath("..")
+
+[node name="wait2" parent="actor_shady_dealer/idle_routine" unique_id=216336701 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+acting_actor = NodePath("../..")
+duration = 2.0
+wait_look_direction = 1
+parent_routine = NodePath("..")
+
+[node name="pathfind3" parent="actor_shady_dealer/idle_routine" unique_id=982959997 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
+position = Vector2(600, 392)
+parent_level = NodePath("../../..")
+acting_actor = NodePath("../..")
+parent_routine = NodePath("..")
+
+[node name="wait3" parent="actor_shady_dealer/idle_routine" unique_id=2123467489 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+acting_actor = NodePath("../..")
+duration = 2.0
+wait_look_direction = 3
+parent_routine = NodePath("..")
+
+[node name="pathfind4" parent="actor_shady_dealer/idle_routine" unique_id=910894486 node_paths=PackedStringArray("parent_level", "acting_actor", "parent_routine") instance=ExtResource("12_dlofb")]
+position = Vector2(600, 328)
+parent_level = NodePath("../../..")
+acting_actor = NodePath("../..")
+parent_routine = NodePath("..")
+
+[node name="wait4" parent="actor_shady_dealer/idle_routine" unique_id=780221678 node_paths=PackedStringArray("acting_actor", "parent_routine") instance=ExtResource("11_mh83k")]
+acting_actor = NodePath("../..")
+duration = 2.0
+wait_look_direction = 1
+parent_routine = NodePath("..")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=15124662]
 

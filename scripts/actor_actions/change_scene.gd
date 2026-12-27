@@ -11,3 +11,6 @@ func switch_scene():
 
 func unit_test():
 	ConsoleLog.WARNING("change scene is untested legacy code")
+
+func pause_act(pause : bool):
+	pass

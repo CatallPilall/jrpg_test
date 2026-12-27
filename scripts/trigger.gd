@@ -12,9 +12,9 @@ func _on_body_entered(body: Node2D) -> void:
 	ConsoleLog.MESSAGE(str(body) + " entered trigger")
 	
 	if player_trigger and body is player:
-		triggered_routine.advance_routine.emit()
+		EventBus.advance_routine.emit(triggered_routine)
 	if actor_trigger and body is actor:
-		triggered_routine.advance_routine.emit()
+		EventBus.advance_routine.emit(triggered_routine)
 
 func unit_test():
 	if !triggered_routine:

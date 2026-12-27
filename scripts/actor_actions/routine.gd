@@ -2,7 +2,6 @@ extends Node
 
 class_name routine
 
-signal advance_routine
 
 @export var loop : bool
 @export var resetting : bool
@@ -11,7 +10,8 @@ signal advance_routine
 var current_act : int = -1
 
 func _ready() -> void:
-	advance_routine.connect(_advance_routine)
+	EventBus.connect_function_with_signal(self,_advance_routine,EventBus.advance_routine)
+	EventBus.connect_function_with_signal(self,_pause_routine,EventBus.pause_routine)
 	unit_test()
 
 func play_act():
@@ -28,9 +28,18 @@ func play_act():
 	var new_act = acts[current_act]
 	new_act.perform_act()
 
-func _advance_routine():
-	current_act = current_act +1
-	play_act()
+func _advance_routine(routine_to_advance : routine):
+	if routine_to_advance == self:
+		current_act = current_act +1
+		play_act()
+
+func _pause_routine(routine_to_pause : routine ,pause : bool):
+	if routine_to_pause == self:
+		if current_act >= acts.size():
+			return
+		
+		var playing_act : act = acts[current_act]
+		playing_act.pause_act(pause)
 
 func unit_test():
 	if acts.is_empty():

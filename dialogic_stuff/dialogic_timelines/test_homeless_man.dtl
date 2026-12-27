@@ -1,0 +1,13 @@
+test_homeless_man: You have a coin to spare for a poor man?
+if {TeamRoster.coins} > 0:
+	- Sorry I have none (Lie)
+		test_homeless_man: I have seen the shady dealer giving you some you liar.
+	- Here you go.
+		set {TeamRoster.coins} -= 1.0
+		test_homeless_man: You are the saviour of my day. Thank you.
+	- I won't give you a penny.
+		test_homeless_man: Brat!
+	- Leave
+else:
+	- Sorry I have none myself
+	- Leave
